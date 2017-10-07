@@ -22,10 +22,10 @@ Obviously the 2-3 tree strategy offers superior performance.  However since it r
 
 All of this background boils down to a few simple best practices to follow when deciding which objects to use as keys in your unsorted maps.
 
-1. Ensure that all keys in the map are implementations of a single class.
++ Ensure that all keys in the map are implementations of a single class.
 + Ensure the key class is immutable.
 + Ensure the key class has an excellent hashCode() method.
-+ Ensure the key class K implements Comparable<K>.
++ Ensure the key class implements Comparable<K> (where K is the key class).
 
 Restricting your keys to a single class ensures that all of the keys will always be comparable to one another.  It also ensures that all keys either implement Comparable or do not.  For example if you have a class A which is not Comparable and a subclass B of A which is Comparable then an unsorted map will encounter exceptions if the first key inserted is of class B but a later key is of class A.  In that case the map will choose to use the 2-3 strategy when the B key is inserted but when the map tries to cast the A key to Comparable an exception will be thrown.  All keys in a given map **must** either implement Comparable or not implement Comparable.  You cannot have a mix of the two in a single map.  The easiest way to prevent this problem from happening is to use homogeneous hash keys.
 
