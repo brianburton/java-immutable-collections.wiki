@@ -37,7 +37,7 @@ All releases are uploaded to the [releases section](https://github.com/brianburt
     <dependency>
         <groupId>org.javimmutable</groupId>
         <artifactId>javimmutable-collections</artifactId>
-        <version>1.8</version>
+        <version>1.9.1</version>
     </dependency>
 ````
 
