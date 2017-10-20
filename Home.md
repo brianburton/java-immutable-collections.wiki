@@ -23,9 +23,7 @@ Wiki Pages
 [Map Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Map-Tutorial)  
 [Array Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Array-Tutorial)  
 [Comparative Performance](https://github.com/brianburton/java-immutable-collections/wiki/Comparative-Performance)  
-[Hash Keys](https://github.com/brianburton/java-immutable-collections/wiki/Hash-Keys)  
-[Project Javadoc](http://brianburton.github.io/java-immutable-collections/apidocs/index.html)  
-
+[Hash Keys](https://github.com/brianburton/java-immutable-collections/wiki/Hash-Keys)
 
 Project Status
 ---
