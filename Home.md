@@ -41,6 +41,12 @@ All releases are uploaded to the [releases section](https://github.com/brianburt
     </dependency>
 ````
 
-**Project Members:**  
-[Brian Burton](https://github.com/brianburton) (admin)
-[Angela Burton](https://github.com/anjbur)
+Other Resources
+---
+- [Project Site](http://brianburton.github.io/java-immutable-collections/)
+- [Javadoc](http://brianburton.github.io/java-immutable-collections/apidocs/index.html)
+
+Project Members
+---
+- [Brian Burton](https://github.com/brianburton) (admin)
+- [Angela Burton](https://github.com/anjbur)
