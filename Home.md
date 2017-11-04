@@ -29,7 +29,22 @@ Project Status
 ---
 All production releases undergo stress testing and pass all junit tests.  Of course you should evaluate the collections for yourself and perform your own tests before deploying the collections to production systems.
 
-All releases are uploaded to the [releases section](https://github.com/brianburton/java-immutable-collections/releases) on GitHub and are also available via Maven in [Maven Central](https://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.javimmutable%22%20AND%20a%3A%22javimmutable-collections%22).  You can add JImmutable Collections to your Maven project by adding a dependency like this to your pom.xml.  The maven releases include source jars for easy reference in your IDE.
+All releases are uploaded to the [releases section](https://github.com/brianburton/java-immutable-collections/releases) on GitHub and are also available via Maven in [Maven Central](https://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.javimmutable%22%20AND%20a%3A%22javimmutable-collections%22).  You can add JImmutable Collections to your Maven project by adding a dependency like this to your pom.xml.  
+
+The maven releases include source jars for easy reference in your IDE.
+
+Version 2.0.0 is compiled using Java 8 and compatible with Java 8+.
+
+````
+    <dependency>
+        <groupId>org.javimmutable</groupId>
+        <artifactId>javimmutable-collections</artifactId>
+        <version>2.0.0</version>
+    </dependency>
+````
+
+
+Version 1.9.1 is compiled using Java 6 and compatible with Java 6+.
 
 ````
     <dependency>
