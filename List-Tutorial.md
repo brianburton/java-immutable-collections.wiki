@@ -29,7 +29,7 @@ The JImmutableList interfaces provide a getList() method that returns an object 
         assertEquals(Arrays.asList(10, 20, 45), changed.getList());
 ~~~~~~~~
 
-The JImmutableRandomAccessList interface provides all of the same methods as JImmutableList but also allows insertion and removal of values from anywhere in the list.  The current implementation uses a 2-3 tree which provides O(log2(n)) performance for all operations.
+The JImmutableRandomAccessList interface provides all of the same methods as JImmutableList but also allows insertion and removal of values from anywhere in the list.  The current implementation uses a b-tree which provides O(log9(n)) performance for all operations.
 
 The JImmutables.ralist() factory method can be used to create new JImmutableRandomAccessList.  In the example below a new JImmutableRandomAccessList is created and values are inserted to place its elements in the same order as list from the first example.
 
