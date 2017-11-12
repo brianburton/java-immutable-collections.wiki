@@ -52,3 +52,32 @@ From these test runs with maps it's clear that java.util.HashMap is wicked fast 
 
 If your program is CPU bound and works with enormous data structures it might require the use of mutable data structures.  However for most programs switching to fully immutable data structures would have no noticeable effect on performance but would provide major benefits in the design and maintainability of the system.
 
+#### Footnote - Sometimes immutable collections are faster
+
+At the start of this article I said that mutable collections are always faster than immutable ones.  That's not strictly true.  Consider for example this extract from the `RAListTimingComparison` program.
+
+````
+STARTING TEST WITH seed 1001 loops 1000000 maxSize 32 maxCommand 8
+jlist adds 125837 sets 373253 removes 250427 gets 250483 size 33 elapsed 39
+ilist adds 125837 sets 373253 removes 250427 gets 250483 size 33 elapsed 90
+
+STARTING TEST WITH seed 1001 loops 1000000 maxSize 1000 maxCommand 8
+jlist adds 126812 sets 372285 removes 250384 gets 250519 size 1002 elapsed 154
+ilist adds 126812 sets 372285 removes 250384 gets 250519 size 1002 elapsed 319
+
+STARTING TEST WITH seed 1001 loops 1000000 maxSize 10000 maxCommand 8
+jlist adds 135849 sets 363316 removes 250384 gets 250451 size 10000 elapsed 139
+ilist adds 135849 sets 363316 removes 250384 gets 250451 size 10000 elapsed 275
+
+STARTING TEST WITH seed 1001 loops 1000000 maxSize 17500 maxCommand 8
+jlist adds 143323 sets 355915 removes 250345 gets 250417 size 17500 elapsed 264
+ilist adds 143323 sets 355915 removes 250345 gets 250417 size 17500 elapsed 262
+
+STARTING TEST WITH seed 1001 loops 1000000 maxSize 100000 maxCommand 8
+jlist adds 225347 sets 274156 removes 250023 gets 250474 size 100000 elapsed 1113
+ilist adds 225347 sets 274156 removes 250023 gets 250474 size 100000 elapsed 391
+````
+
+In this output the `jlist` lines give results for using the mutable `java.util.ArrayList` and `ilist` lines give results for using the immutable `JImmutableBtreeList`.  This benchmark performs random inserts, deletes, and gets at random indexes in the list.  It tests the ability of a collection to handle mutations within the middle of a list, not just at the ends.
+
+Notice that for small lists the ArrayList class is, as expected, faster than its immutable rival.  But for large lists the immutable collection is actually faster than ArrayList!  How is this possible?  This is an example of when algorithm wins over implementation.  The ArrayList class maintains a single large array of values so whenever inserts and deletes are done in the middle of the array values have to be shifted left or right.  In contrast JImmutableBtreeList uses a b-tree as its data structure.  Unlike an array a b-tree doesn't have any preference for where values are added.  Inserting a value in the middle of a b-tree is no more expensive than inserting one at the beginning or end.  The break-even point on my Macbook is ~17.5k elements.
