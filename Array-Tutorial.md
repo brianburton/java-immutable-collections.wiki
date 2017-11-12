@@ -10,7 +10,7 @@ Like all of the other jimmutable containers you should create sparse array insta
 
 JImmutableArrays are immutable.  The assign() and delete() methods leave the original array intact and return a new modified array containing the requested change.  The old and new arrays share almost all of their structure in common so very little copying is performed.
 
-        JImmutableArray<Integer> array = JImmutables.array();
+        JImmutableArray<String> array = JImmutables.array();
         array = array.assign(-50000, "able");
         array = array.assign(25000, "charlie");
         array = array.assign(0, "baker");
@@ -26,10 +26,10 @@ Starting at version 2.0.0 JImmutableArray offers methods to create `java.util.St
     - The `values()` method returns a view that can create a stream over the array values.
 
 ````
-        JImmutableArray<Integer> array = JImmutables.array()
+        JImmutableArray<String> array = JImmutables.array()
             .assign(-50000, "able")
             .assign(25000, "charlie")
             .assign(0, "baker");
-        assertEquals(-25000, array.keys().stream().sum());
-        assertEquals("ab,ba,ch", array.values().stream().map(x -> x.substring(0,2)).collect(Collectors.joining(","));
+        assertEquals(-25000, array.keys().stream().mapToInt(i -> i).sum());
+        assertEquals("ab,ba,ch", array.values().stream().map(x -> x.substring(0,2)).collect(Collectors.joining(",")));
 ````
