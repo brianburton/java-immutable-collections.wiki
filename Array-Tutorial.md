@@ -21,9 +21,9 @@ The example creates an empty array and then assigns three values.  Notice that t
 Since arrays are not contiguous there is no concept of "insertion", only assignment.  If you need a collection that manages indexes for you use a JImmutableList.  However if your algorithm provides a natural way to manage its own indexes a JImmutableArray might be a better option.
 
 Starting at version 2.0.0 JImmutableArray offers methods to create `java.util.Stream` objects.
-    - The array itself has a `stream()` method to stream over JImmutableMap.Entry objects.
-    - The `keys()` method returns a view that can create a stream over the array indices.
-    - The `values()` method returns a view that can create a stream over the array values.
+- The array itself has a `stream()` method to stream over JImmutableMap.Entry objects.
+- The `keys()` method returns a view that can create a stream over the array indices.
+- The `values()` method returns a view that can create a stream over the array values.
 
 ````
         JImmutableArray<String> array = JImmutables.array()
