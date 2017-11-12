@@ -33,13 +33,13 @@ All releases are uploaded to the [releases section](https://github.com/brianburt
 
 The maven releases include source jars for easy reference in your IDE.
 
-Version 2.0.0 is compiled using Java 8 and compatible with Java 8+.
+Version 2.1.0 is compiled using Java 8 and compatible with Java 8+.
 
 ````
     <dependency>
         <groupId>org.javimmutable</groupId>
         <artifactId>javimmutable-collections</artifactId>
-        <version>2.0.0</version>
+        <version>2.1.0</version>
     </dependency>
 ````
 
