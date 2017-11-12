@@ -1,4 +1,4 @@
-Internally JImmutable Collections uses integer tries and 2-3 trees for the collection implementations but it strives to hide that fact from its users.  There is no reason to directly create objects of the implementation classes.  Your code will be cleaner and more future proof if you always create new collections using the factory methods in the JImmutables class.
+Internally JImmutable Collections uses integer tries, b-trees, and 2-3 trees for the collection implementations but it strives to hide that fact from its users.  There is no reason to directly create objects of the implementation classes.  Your code will be cleaner and more future proof if you always create new collections using the factory methods in the JImmutables class.
 
 Static methods in JImmutables can be used to create new instances of each collection interface.  For example:
 
@@ -14,7 +14,7 @@ JImmutableList<String> es = JImmutables.list();
 JImmutableList<String> copied = JImmutables.list(Arrays.asList("a", "b", "c"));
 ~~~~~
 
-The second example shows how to create a new list with starting values copied from another source.  Variations of the list() method are defined to copy values from a Java array, a Cursor, a Cursorable (any JImmutable collection), a Java Iterator, or a Java Collection.  When copying values from another source the list() method preserves their original order.
+The second example shows how to create a new list with starting values copied from another source.  Variations of the list() method are defined to copy values from a Java array, a Cursor, a Java iterator, or an Iterable (any java or JImmutable collection).  When copying values from another source the list() method preserves their original order.
 
 Equivalent constructor methods exist for creating JImmutableStacks (stack()), JImmutableRandomAccessLists (ralist()), unsorted JImmutableMaps (map()), and sorted JImmutableMaps (sortedMap()). (see [Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Collections-Overview))
 
