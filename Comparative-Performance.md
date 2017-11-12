@@ -57,10 +57,6 @@ If your program is CPU bound and works with enormous data structures it might re
 At the start of this article I said that mutable collections are always faster than immutable ones.  That's not strictly true.  Consider for example this extract from the `RAListTimingComparison` program.
 
 ````
-STARTING TEST WITH seed 1001 loops 1000000 maxSize 32 maxCommand 8
-jlist adds 125837 sets 373253 removes 250427 gets 250483 size 33 elapsed 39
-ilist adds 125837 sets 373253 removes 250427 gets 250483 size 33 elapsed 90
-
 STARTING TEST WITH seed 1001 loops 1000000 maxSize 1000 maxCommand 8
 jlist adds 126812 sets 372285 removes 250384 gets 250519 size 1002 elapsed 154
 ilist adds 126812 sets 372285 removes 250384 gets 250519 size 1002 elapsed 319
