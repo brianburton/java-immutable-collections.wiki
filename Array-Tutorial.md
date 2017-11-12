@@ -19,3 +19,17 @@ JImmutableArrays are immutable.  The assign() and delete() methods leave the ori
 The example creates an empty array and then assigns three values.  Notice that the indexes are not contiguous and that negative indexes are perfectly acceptable.  Arrays iterate over their values in order of their keys so for the sample array valuesCursor() would return the values in the order "able" then "baker" then "charlie".  The keysCursor() would return -50000 then 0 then 25000.  Cursors skip "missing" indexes.  The standard cursor() method returns JImmutableMap.Entry objects that contain both the index and the value for each entry in the array.
 
 Since arrays are not contiguous there is no concept of "insertion", only assignment.  If you need a collection that manages indexes for you use a JImmutableList.  However if your algorithm provides a natural way to manage its own indexes a JImmutableArray might be a better option.
+
+Starting at version 2.0.0 JImmutableArray offers methods to create `java.util.Stream` objects.
+    - The array itself has a `stream()` method to stream over JImmutableMap.Entry objects.
+    - The `keys()` method returns a view that can create a stream over the array indices.
+    - The `values()` method returns a view that can create a stream over the array values.
+
+````
+        JImmutableArray<Integer> array = JImmutables.array()
+            .assign(-50000, "able")
+            .assign(25000, "charlie")
+            .assign(0, "baker");
+        assertEquals(-25000, array.keys().stream().sum());
+        assertEquals("ab,ba,ch", array.values().stream().map(x -> x.substring(0,2)).collect(Collectors.joining(","));
+````
