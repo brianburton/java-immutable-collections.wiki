@@ -2,13 +2,13 @@ The Javimmutable library provides a JImmutableMap interface that is very similar
 
 JImmutables.map() uses a hash mapped integer trie to store its values.  This provides O(log32(n)) performance for all operations.  (see [Comparative Performance](https://github.com/brianburton/java-immutable-collections/wiki/Comparative-Performance))  Values within the map are stored in an ordering based on the hash codes of the keys so no guarantee is made about what order a Cursor will return entries. (see [Hash Keys](https://github.com/brianburton/java-immutable-collections/wiki/Hash-Keys) for advice on selecting keys for maps)
 
-JImmutables.sortedMap() uses a 2-3 tree with a Comparator object to store its values.  This provides O(log2(n)) performance for all operations.  Values within the map are stored in sorted order based on the Comparator used by the tree.  Usually you will use objects which implement the Comparable interface as keys and when you do so the keys will be stored in their natural ordering.  When you need to use keys that do not implement Comparable or if you need to use a different ordering you can create the tree with your own Comparable class.  Care must be taken to write robust and correct implementations of Comparable to ensure the tree operates as expected.
+JImmutables.sortedMap() uses a B-tree with a Comparator object to store its values.  This provides O(log2(n)) performance for all operations.  Values within the map are stored in sorted order based on the Comparator used by the tree.  Usually you will use objects which implement the Comparable interface as keys and when you do so the keys will be stored in their natural ordering.  When you need to use keys that do not implement Comparable or if you need to use a different ordering you can create the tree with your own Comparable class.  Care must be taken to write robust and correct implementations of Comparable to ensure the tree operates as expected.
 
 ~~~~~
 JImmutableMap<Integer, Integer> hmap = JImmutables.map();
 hmap = hmap.assign(10, 11).assign(20, 21).assign(30, 31).assign(20, 19);
 
-JImmutableMap<Integer, Integer> hmap2 = hmap.delete(20).assign(18,19);
+JImmutableMap<Integer, Integer> hmap2 = hmap.delete(20).assign(18, 19);
 
 assertEquals(11, hmap.get(10));
 assertEquals(19, hmap.get(20));
