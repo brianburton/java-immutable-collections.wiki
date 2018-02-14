@@ -2,7 +2,7 @@
 
 ## Java Streams
 
-Java 8 added Streams to the standard library and lambda expressions to the language.  Starting with version 2.x these are now directly supported by Javaimmutable collections.  Streams allow you to operate on all elements of a collection either serially or in parallel.  Javimmutable supports Streams through a new interface named `IterableStreamable`.  This interface defines two methods for creating Streams:
+Java 8 added Streams to the standard library and lambda expressions to the language.  Starting with version 2.x these are now directly supported by Javimmutable collections.  Streams allow you to operate on all elements of a collection either serially or in parallel.  Javimmutable supports Streams through a new interface named `IterableStreamable`.  This interface defines two methods for creating Streams:
 
 ````
   Stream stream();
