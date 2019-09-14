@@ -2,7 +2,7 @@ Javimmutable provides a sparse array implementation.  A sparse array is an immut
 
 * it implements JImmutableArray instead of JImmutableMap
 * its keys are ints (not Integers) so no boxing/unboxing is needed for them
-* its cursors iterate in sorted order by key using natural integer ordering (negative indexes then positive indexes)
+* its iterators iterate in sorted order by key using natural integer ordering (negative indexes then positive indexes)
 
 Any valid 32-bit integer can be used as an index to a sparse array.  Like a map the array efficiently manages memory so an array with widely dispersed keys will use approximately the same amount of memory as one with contiguous keys.
 
