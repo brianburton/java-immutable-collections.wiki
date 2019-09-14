@@ -39,7 +39,7 @@ Version 2.3.0 is compiled using Java 8 and compatible with Java 8+.
     <dependency>
         <groupId>org.javimmutable</groupId>
         <artifactId>javimmutable-collections</artifactId>
-        <version>2.3.0</version>
+        <version>3.0.0</version>
     </dependency>
 ````
 
