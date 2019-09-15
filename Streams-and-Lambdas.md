@@ -73,20 +73,20 @@ The `partition()` method uses a predicate to split a copy collection's values to
   // parts.getMatched() contains "axle" and "apple"
   // parts.getUnmatched() contains "wheel" and "wall"
 ````
-### Reduce and Inject
+### Reduce
 
-Sometimes you need to process all elements to produce a single result.  For example you may want to compute the sum of a list of integers.  The `IterableStreamable` interface provides two methods for doing so.  They have different names because their return types are different but they both perform essentially the same operations.
+Sometimes you need to process all elements to produce a single result.  For example you may want to compute the sum of a list of integers.  The `IterableStreamable` interface provides a method for doing so.  They have different names because their return types are different but they both perform essentially the same operations.
 
-The `inject()` method accepts a starting value and a lambda that accepts the current value plus an element from the collection.  The lambda is invoked once for each element.  The first call to the lambda receives the initial value and the first element.  All other calls receive the result of the previous call and an element.  The result of the `inject()` call is the final value returned by the lambda.
+The `reduce()` method accepts a starting value and a lambda that accepts the current value plus an element from the collection.  The lambda is invoked once for each element.  The first call to the lambda receives the initial value and the first element.  All other calls receive the result of the previous call and an element.  The result of the `inject()` call is the final value returned by the lambda.
 
 ````
   JImmutableList<Integer> values = JImmutables.list(1, 2, 3, 4, 5, 6, 7, 8);
-  assertEquals(36, values.inject(0, (s,x) -> s + x);        // 0 + 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8
-  assertEquals(-18, values.inject(18, (s,x) -> s - x);      // 18 - 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8
-  assertEquals(16, values.inject(0, (s,x) -> s + (x / 2));  // 0 + 0 + 1 + 1 + 2 + 2 + 3 + 3 + 4
+  assertEquals(36, values.reduce(0, (s,x) -> s + x);        // 0 + 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8
+  assertEquals(-18, values.reduce(18, (s,x) -> s - x);      // 18 - 1 - 2 - 3 - 4 - 5 - 6 - 7 - 8
+  assertEquals(16, values.reduce(0, (s,x) -> s + (x / 2));  // 0 + 0 + 1 + 1 + 2 + 2 + 3 + 3 + 4
 ````
 
-The `reduce()` method is similar to `inject()` except that no initial value is provided when calling the method.  Instead the first element is used as the initial value.  Because it's possible for the collection to be empty the `reduce()` method returns a `Holder` which will be empty if the collection was empty.  Otherwise the `Holder` contains the final value.
+Another version of the  `reduce()` method takes no initial value when calling the method.  Instead the first element is used as the initial value.  Because it's possible for the collection to be empty this version of the `reduce()` method returns a `Holder` which will be empty if the collection was empty.  Otherwise the `Holder` contains the final value.
 
 ````
   JImmutableList<Integer> empty = JImmutables.list();
