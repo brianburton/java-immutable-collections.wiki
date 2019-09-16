@@ -1,4 +1,4 @@
-Internally JImmutable Collections uses linked lists, integer tries and b-trees for the collection implementations but it strives to hide that fact from its users.  There is no reason to directly create objects of the implementation classes.  Your code will be cleaner and more future proof if you always create new collections using the factory methods in the JImmutables class.
+Internally JImmutable Collections uses linked lists, integer tries and balanced binary trees for the collection implementations but it strives to hide that fact from its users.  There is no reason to directly create objects of the implementation classes.  Your code will be cleaner and more future proof if you always create new collections using the factory methods in the JImmutables class.
 
 Static methods in JImmutables can be used to create new instances of each collection interface.  For example:
 
