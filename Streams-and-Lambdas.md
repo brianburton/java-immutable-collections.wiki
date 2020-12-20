@@ -77,7 +77,7 @@ The `partition()` method uses a predicate to split a copy collection's values to
 
 Sometimes you need to process all elements to produce a single result.  For example you may want to compute the sum of a list of integers.  The `IterableStreamable` interface provides a method for doing so.  They have different names because their return types are different but they both perform essentially the same operations.
 
-The `reduce()` method accepts a starting value and a lambda that accepts the current value plus an element from the collection.  The lambda is invoked once for each element.  The first call to the lambda receives the initial value and the first element.  All other calls receive the result of the previous call and an element.  The result of the `inject()` call is the final value returned by the lambda.
+The `reduce()` method accepts a starting value and a lambda that accepts the current value plus an element from the collection.  The lambda is invoked once for each element.  The first call to the lambda receives the initial value and the first element.  All other calls receive the result of the previous call and an element.  The result of the `reduce()` call is the final value returned by the lambda.
 
 ````
   JImmutableList<Integer> values = JImmutables.list(1, 2, 3, 4, 5, 6, 7, 8);
