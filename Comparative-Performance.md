@@ -2,6 +2,48 @@ Let's start off by stating the obvious.  Mutable collections are generally faste
 
 The real questions are: how much faster are mutable collections and will you really notice the difference.  Based on benchmark runs a JImmutableHashMap is about 2-3 times slower than a HashMap but is about 1.5x faster than a TreeMap.  Unless your application spends most of its time CPU bound updating collections you generally won't notice much of a difference using an immutable collection.
 
+
+## JMH Benchmarks
+
+The following results from a JMH benchmark provide a broader notion of the relative performance of the java.util and jimmutable collections.  The benchmarks perform a long series (about 500k) of insert/delete/get operations on each data type.  In each case roughly 70% of the operations are gets, 20% are inserts, and the rest are deletes.  The `Count` column contains the average number of complete loops in a 10 second period.
+
+### Maps
+
+Class/Factory                |    Mode | Count |  Score |  Error | Units
+---|---|---|---|---|---
+java.util.HashMap       |  thrpt |  10 | 22.462 |± 2.347  |ops/s
+JImmutables.array         |  thrpt |  10 | 10.723 |± 0.147  |ops/s
+JImmutables.map           |  thrpt |  10 | 10.099 |± 0.483  |ops/s
+---|---|---|---|---|---
+java.util.LinkedHashMap |  thrpt |  10 | 21.785 |± 1.310  |ops/s
+JImmutables.insertOrderMap|  thrpt |  10 |  8.049 |± 0.086  |ops/s
+---|---|---|---|---|---
+java.util.TreeMap       |  thrpt |  10 |  4.528| ± 0.413  |ops/s
+JImmutables.sortedMap     |  thrpt |  10 |  2.678 |± 0.030  |ops/s
+
+### Sets
+
+Class/Factory                |    Mode | Count |  Score |  Error | Units
+---|---|---|---|---|---
+java.util.HashSet       |  thrpt |  10 | 23.573 |± 2.720  |ops/s
+JImmutables.set           |  thrpt |  10 | 10.384 |± 0.124  |ops/s
+---|---|---|---|---|---
+java.util.LinkedHashSet |  thrpt |  10 | 23.163 |± 1.927  |ops/s
+JImmutables.insertOrderSet|  thrpt |  10 |  8.121 |± 0.069  |ops/s
+---|---|---|---|---|---
+java.util.TreeSet       |  thrpt |  10 |  5.254 |± 0.179  |ops/s
+JImmutables.sortedSet     |  thrpt |  10 |  2.755 |± 0.041  |ops/s
+
+
+### Lists
+
+Class/Factory                |    Mode | Count |  Score |  Error | Units
+---|---|---|---|---|---
+java.util.ArrayList     |  thrpt |  10 | 37.136 |± 0.128  |ops/s
+JImmutables.list          |  thrpt |  10 | 25.004 |± 0.121  |ops/s
+
+## Relative Map performance
+
 Here is a sample run using the org.javimmutable.collections.hash.TimingComparison benchmark program that comes with javimmutable-collections.  The program uses a random number generator to create sequences of puts, gets, and deletes.  The program can be tweaked in a variety of ways but the primary setting is the number of loops (operations) to perform.  The program repeats the same series of random operations on a TreeMap<Inetger, Integer>, a JImmutables.map(), and a JImmutables.array().  These test runs were performed on a MacBook Pro with heap settings -Xms384m -Xmx512m.
 
 ~~~~~
