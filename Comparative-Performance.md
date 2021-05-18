@@ -5,7 +5,7 @@ The real questions are: how much faster are mutable collections and will you rea
 
 ## JMH Benchmarks
 
-The following results from a JMH benchmark provide a broader notion of the relative performance of the java.util and jimmutable collections.  The benchmarks perform a long series (about 500k) of insert/delete/get operations on each data type.  In each case roughly 70% of the operations are gets, 20% are inserts, and the rest are deletes.  The `Count` column contains the average number of complete loops in a 10 second period.
+The following results from a JMH benchmark provide a broader notion of the relative performance of the java.util and jimmutable collections.  The benchmarks perform a long series (about 500k) of insert/delete/get operations on each data type.  In each case roughly 70% of the operations are gets, 20% are inserts, and the rest are deletes.  The `Score` column contains the average number of complete loops per second.
 
 ### Maps
 
@@ -85,6 +85,8 @@ jimm ary adds 450106 removes 149794 gets 900100 size 448768 elapsed 462
 
 java avg: 260.0  hash avg: 505.9  array avg: 456.2
 ~~~~~
+
+## Conclusions
 
 From these test runs with maps it's clear that java.util.HashMap is wicked fast as would be expected but the fully immutable alternatives are still within a factor of 2-3 of it even for collections as large as 448k elements.  Saying something is 2-3 times slower than something else sounds bad but keep in mind that this test performed one and a half million operations, wound up with a collection of 448k elements, and the difference in execution time between the best mutable and immutable versions was only about 245 milliseconds!  In exchange for that quarter second your program would have all the benefits of immutability including:
 
