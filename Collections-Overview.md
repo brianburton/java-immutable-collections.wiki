@@ -35,17 +35,17 @@ IMultisets.ordered()|O(2 * log32(n))|A multiset implemented internally using a l
 
 In addition to the static factory methods several of the collections also have builder implementations to simplify creating of instances.  Builders can be created using a static method of the `IBuilders` class.
 
-| Collection | Builder Method | Builder Type |
+| Collection | Builder Method | Notes |
 |---|---|---|
-| IArray | IBuilders.array() | Convenience.  Auto increments array indicies. |
-| IDeque | IBuilders.deque() | Performance.  Faster than constructing deque organically. |
-| IList | IBuilders.list() | Performance. Faster than constructing list organically. |
-| IMap | IBuilders.map() | Performance.  Faster than constructing hashed map organically. |
-| IMap | IBuilders.sortedMap() | Performance.  Faster than constructing sorted map organically but uses more memory. |
-| IMap | IBuilders.orderedMap() | Convenience. |
-| ISet | IBuilders.set() | Performance. Faster than constructing set organically. |
-| ISet | IBuilders.sortedSet() | Performance.  Faster than constructing sorted set organically but uses more memory. |
-| ISet | IBuilders.orderedSet() | Convenience. |
+| IArray | IBuilders.array() | Auto increments array indicies starting at 0. |
+| IDeque | IBuilders.deque() | |
+| IList | IBuilders.list() | |
+| IMap | IBuilders.map() | |
+| IMap | IBuilders.sortedMap() | |
+| IMap | IBuilders.orderedMap() | More for convenience than performance. |
+| ISet | IBuilders.set() | |
+| ISet | IBuilders.sortedSet() | |
+| ISet | IBuilders.orderedSet() | More for convenience than performance. |
 
 ## Collectors
 
@@ -53,13 +53,13 @@ In addition to the static factory methods and builders several of the collection
 
 | Collection | Static Method | Instance Method | Notes |
 |---|---|---|---|
-| IArray | ICollectors.toArray() | none |
+| IArray | ICollectors.toArray() | |
 | IDeque | ICollectors.toDeque() | dequeCollector() | |
 | IList | ICollectors.toList() | listCollector() | |
-| IListMap | ICollectors.toListMap() | toCollector() | Hashed. |
-| IListMap | ICollectors.toOrderedListMap() | toCollector() | Sorted by insertion order. |
-| IListMap | ICollectors.toSortedListMap() | toCollector() | Sorted by key. |
-| IListMap | ICollectors.groupingBy() | toCollector() | Groups stream values into ILists using a key extraction function. |
+| IListMap | ICollectors.toListMap() | listMapCollector() | Hashed. |
+| IListMap | ICollectors.toOrderedListMap() | listMapCollector() | Sorted by insertion order. |
+| IListMap | ICollectors.toSortedListMap() | listMapCollector() | Sorted by key. |
+| IListMap | ICollectors.groupingBy() | listMapCollector() | Groups stream values into ILists using a key extraction function. |
 | IMap | ICollectors.toMap() | mapCollector() | Hashed. |
 | IMap | ICollectors.toOrderedMap() | mapCollector() | Sorted by insertion order. |
 | IMap | ICollectors.toSortedMap() | mapCollector() | Sorted by key. |
@@ -69,6 +69,6 @@ In addition to the static factory methods and builders several of the collection
 | ISet | ICollectors.toSet() | setCollector() | Hashed. |
 | ISet | ICollectors.toOrderedSet() | setCollector() | Sorted by insertion order. |
 | ISet | ICollectors.toSortedSet() | setCollector() | Sorted by key. |
-| ISetMap | ICollectors.toSetMap() | toCollector() | Hashed. |
-| ISetMap | ICollectors.toOrderedSetMap() | toCollector() | Sorted by insertion order. |
-| ISetMap | ICollectors.toSortedSetMap() | toCollector() | Sorted by key. |
+| ISetMap | ICollectors.toSetMap() | setMapCollector() | Hashed. |
+| ISetMap | ICollectors.toOrderedSetMap() | setMapCollector() | Sorted by insertion order. |
+| ISetMap | ICollectors.toSortedSetMap() | setMapCollector() | Sorted by key. |
