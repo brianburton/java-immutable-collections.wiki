@@ -16,7 +16,7 @@ JImmutableList<String> copied = JImmutables.list(Arrays.asList("a", "b", "c"));
 
 The second example shows how to create a new list with starting values copied from another source.  Variations of the list() method are defined to copy values from a Java array, a Cursor, a Java iterator, or an Iterable (any java or JImmutable collection).  When copying values from another source the list() method preserves their original order.
 
-Equivalent constructor methods exist for creating JImmutableStacks (stack()), JImmutableRandomAccessLists (ralist()), unsorted JImmutableMaps (map()), and sorted JImmutableMaps (sortedMap()). (see [Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Collections-Overview))
+Equivalent constructor methods exist for creating JImmutableStacks (stack()), JImmutableRandomAccessLists (ralist()), unsorted JImmutableMaps (map()), and sorted JImmutableMaps (sortedMap()). (see [Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Old-Collections-Overview))
 
 Important note about stack() - when copying from another source the objects in the source will be added to the stack in the same order they appear in the source.  Because of the nature of stacks that means that when you remove values from the stack or iterate over them you will encounter them in the opposite order.
 

@@ -12,18 +12,18 @@ All of the collections implement the Iterable interface so you can use them in f
 
 The library is designed to have no dependencies on other libraries but it should interact well with others.  Standard java interfaces are used where appropriate.  Class names were chosen to avoid conflict with Guava's immutable container class names or Hibernate's persistent container class names.
 
-**Note:** Keep in mind that while the JImmutables themselves are immutable the values you choose to store in them might not be.  Always [use immutable objects as keys](https://github.com/brianburton/java-immutable-collections/wiki/Hash-Keys) and if you use mutable objects as values be aware that they could change between when you add them to a JImmutable and when you retrieve them later.
+**Note:** Keep in mind that while the JImmutables themselves are immutable the values you choose to store in them might not be.  Always [use immutable objects as keys](https://github.com/brianburton/java-immutable-collections/wiki/Old-Hash-Keys) and if you use mutable objects as values be aware that they could change between when you add them to a JImmutable and when you retrieve them later.
 
 Wiki Pages
 ---
 
-[JImmutables Factory Methods](https://github.com/brianburton/java-immutable-collections/wiki/JImmutables-Factory-Methods)  
-[Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Collections-Overview)  
-[List Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/List-Tutorial)  
-[Map Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Map-Tutorial)  
-[Array Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Array-Tutorial)  
-[Comparative Performance](https://github.com/brianburton/java-immutable-collections/wiki/Comparative-Performance)  
-[Hash Keys](https://github.com/brianburton/java-immutable-collections/wiki/Hash-Keys)
+[JImmutables Factory Methods](https://github.com/brianburton/java-immutable-collections/wiki/Old-JImmutables-Factory-Methods)  
+[Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Old-Collections-Overview)  
+[List Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Old-List-Tutorial)  
+[Map Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Old-Map-Tutorial)  
+[Array Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Old-Array-Tutorial)  
+[Comparative Performance](https://github.com/brianburton/java-immutable-collections/wiki/Old-Comparative-Performance)  
+[Hash Keys](https://github.com/brianburton/java-immutable-collections/wiki/Old-Hash-Keys)
 
 Project Status
 ---
