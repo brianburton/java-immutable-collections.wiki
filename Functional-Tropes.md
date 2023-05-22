@@ -72,6 +72,6 @@ If any of the calls throws an exception the calculation will stop and the final 
 
 ## Computation
 
-A `Computation` holds a sequence of method calls that can be executed by calling its `call()` or `compute()` methods.  `Computatoin` implements `Callable` so it can be submitted to an `ExecutorService` or run on a `Thread` if desired.  Like `Result` they provide `map` and `flatMap` methods that make them easy to compose.
+A `Computation` holds a sequence of method calls that can be executed by calling its `call()` or `compute()` methods.  `Computation` implements `Callable` so it can be submitted to an `ExecutorService` or run on a `Thread` if desired.  Like `Result` they provide `map` and `flatMap` methods that make them easy to compose.
 
 The `call()` method performs the computation and then either returns its computed value or throws any exception thrown during the process.  The `compute()` method performs the computation and returns a `Result` object containing the computed value or an exception if the computation failed.
