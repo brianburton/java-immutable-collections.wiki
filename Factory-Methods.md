@@ -1,8 +1,8 @@
 # Factory Methods
 
-Internally JImmutable Collections uses linked lists, integer tries and balanced binary trees for the collection implementations but it strives to hide that fact from its users.  There is no reason to directly create objects of the implementation classes.  Your code will be cleaner and more future proof if you always create new collections using the factory methods in the JImmutables class.
+Internally JImmutable Collections uses linked lists, integer tries and balanced binary trees for the collection implementations but it strives to hide that fact from its users.  There is no reason to directly create objects of the implementation classes.  Your code will be cleaner and more future proof if you always create new collections using factory methods.
 
-Each collectoin type has a class containing static factory methods to create instances of that type of collection.  All interfaces and classes are in the `org.javimmutable.collection` package.
+Each collectoin type has a class containing static factory methods to create instances of that type of collection.  All interfaces and classes are in the `org.javimmutable.collections` package.
 
 | Interface | Factory Class |
 |---|---|
@@ -16,7 +16,7 @@ Each collectoin type has a class containing static factory methods to create ins
 | ISetMap | ISetMaps |
 
 
-Static methods in JImmutables can be used to create new instances of each collection interface.  For example:
+The static factory methods can be used to create new instances of each collection interface.  For example:
 
 ```java
 import org.javimmutable.collection.ILists;
@@ -30,7 +30,7 @@ IList<String> es = ILists.of();
 IList<String> copied = ILists.allOf(Arrays.asList("a", "b", "c"));
 ```
 
-The second example shows how to create a new list with starting values copied from another source.  Variations of the `ILists.allOf()` method are defined to copy values from a Java array, a Java iterator, or an `Iterable` (any java or JImmutable collection).  When copying values from another source the `ILists.allOf()` method preserves their original order.
+The second example shows how to create a new list with starting values copied from another source.  Variations of the `ILists.allOf()` method are defined to copy values from an `Iterator`, or an `Iterable` (any java or JImmutable collection).  When copying values from another source the `ILists.allOf()` method preserves their original order.
 
 Equivalent constructor methods exist for creating all of the collection types. (see [Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Collections-Overview))
 

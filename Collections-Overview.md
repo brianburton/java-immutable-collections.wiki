@@ -19,7 +19,7 @@ IDeques.of() IDeques.allOf()|O(log2(n))|A deque implemented internally as a 32-w
 ISets.hashed()|O(log32(n))|A set implemented internally using a hash map. Keys are stored in hash mapped array tries using `hashCode()` and `equals()` methods to compare keys. Intended as a replacement for `java.util.HashSet`. `Iterator`s and `Stream`s visit elements in an unspecified order.
 ISets.sorted()|O(log2(n))|A set implemented internally using a balanced binary tree. Keys are compared using a `Comparator`. Intended as a replacement for `java.util.TreeSet`. `Iterator`s and `Stream`s visit elements in sort order of keys as specified by the Comparator.
 ISets.ordered()|O(2 * log32(n))|A set implemented internally using an linked list for sort order and a hash mapped trie for searching. Performance is nearly constant since depth of the trie never exceeds 7 levels. Perhaps as much as twice the overhead of a hashed set since it maintains two data structures internally. Intended as a replacement for `java.util.LinkedHashSet`. Iterators and Streams visit elements in the order they were originally inserted into the map.
-IListMaps.listMap()|O(log32(n))|A hash map mapping keys to `IList`s. Performance similar to a hashed map. `Iterator`s and `Stream`s visit elements in an unspecified order.
+IListMaps.hashed()|O(log32(n))|A hash map mapping keys to `IList`s. Performance similar to a hashed map. `Iterator`s and `Stream`s visit elements in an unspecified order.
 IListMaps.sorted()|O(log2(n))|A sorted map mapping keys to `IList`s. Performance similar to a sorted map. `Iterator`s and `Stream`s visit elements in sort order of keys as specified by the `Comparator`.
 IListMaps.ordered()|O(2 * log32(n))|A sorted map mapping keys to `IList`s. Performance similar to an ordered map. `Iterator`s and `Stream`s visit elements in the order they were originally inserted into the map.
 ISetMaps.hashed()|O(log32(n))|A hash map mapping keys to `ISet`s. Performance similar to a hashed map. `Iterator`s and `Stream`s visit elements in an unspecified order.  Sets are all equivalent to one created by `ISets.hashed()`.
@@ -28,24 +28,24 @@ ISetMaps.ordered()|O(2 * log32(n))|An ordered map mapping keys to `ISet`s. Perfo
 ISetMaps.templated()|variable|Allows an `ISetMap` to be constructed by mixing and matching map and set implementations.  Caller provides template map and set implementation.
 ISetMaps.factory()|variable|Allows an `ISetMap` to be constructed by mixing and matching map and set implementations.  Factory allows map and set implementation to be defined in a builder-like fashion.
 IMultisets.hashed()|O(log32(n))|A multiset implemented internally using a hashed map. Keys are stored in hash mapped array tries using `hashCode()` and `equals()` methods to compare keys. `Iterator`s and `Stream`s visit elements in an unspecified order.
-IMultisets.hashed()|O(log2(n))|A multiset implemented internally using a balanced binary tree. Keys are compared using a `Comparator`. `Iterator`s and `Stream`s visit elements in sort order of keys as specified by the `Comparator`.
-IMultisets.ordered()|O(2 * log32(n))|A multiset implemented internally using a linked list for sort order and a hash mapped trie for searching. Performance is nearly constant since depth of the trie never exceeds 7 levels. Perhaps as much as twice the overhead of a hashed multiset since it maintains two data structures internally. `Iterator`s and `Stream`s visit elements in the order they were originally inserted into the map.
+IMultisets.sorted()|O(log2(n))|A multiset implemented internally using a balanced binary tree. Keys are compared using a `Comparator`. `Iterator`s and `Stream`s visit elements in sort order of keys as specified by the `Comparator`.
+IMultisets.ordered()|O(2 * log32(n))|A multiset implemented internally using a linked list for sort order and a hash mapped trie for searching. Performance is nearly constant since depth of the trie never exceeds 7 levels. Somewhat more overhead then a hashed multiset since it maintains two data structures internally. `Iterator`s and `Stream`s visit elements in the order they were originally inserted into the map.  Parallel `Stream`s are not supported.
 
 ## Builders
 
-In addition to the static factory methods several of the collections also have builder implementations to simplify creating of instances.  Builders can be created using a static method of the `IBuilders` class.
+In addition to the static factory methods several of the collections also have builder implementations to simplify creation of instances.  Builders can be created using a static factory methods.
 
 | Collection | Builder Method | Notes |
 |---|---|---|
-| IArray | IBuilders.array() | Auto increments array indicies starting at 0. |
-| IDeque | IBuilders.deque() | |
-| IList | IBuilders.list() | |
-| IMap | IBuilders.map() | |
-| IMap | IBuilders.sortedMap() | |
-| IMap | IBuilders.orderedMap() | More for convenience than performance. |
-| ISet | IBuilders.set() | |
-| ISet | IBuilders.sortedSet() | |
-| ISet | IBuilders.orderedSet() | More for convenience than performance. |
+| IArray | IArrays.builder() | Auto increments array indicies starting at 0. |
+| IDeque | IDeques.builder() | |
+| IList | ILists.builder() | |
+| IMap | IMaps.hashedBuilder() | |
+| IMap | IMaps.sortedBuilder() | |
+| IMap | IMaps.orderedBuilder() | More for convenience than performance. |
+| ISet | ISets.hashedBuilder() | |
+| ISet | ISets.sortedBuilder() | |
+| ISet | ISets.orderedBuilder() | More for convenience than performance. |
 
 ## Collectors
 

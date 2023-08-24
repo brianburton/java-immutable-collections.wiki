@@ -22,7 +22,7 @@ assertEquals("baker", array.get(0));
 
 The example creates an empty array and then assigns three values.  Notice that the indexes are not contiguous and that negative indexes are perfectly acceptable.  Arrays iterate over their values in order of their keys so for the sample array `values()` would return the values in the order "able" then "baker" then "charlie".  The `keys()` method would return -50000 then 0 then 25000.  `Iterator`s and `Stream`s skip "missing" indexes.  The standard `iterator()` method returns `IMapEntry` objects that contain both the index and the value for each entry in the array.
 
-Since arrays are not contiguous there is no concept of "insertion", only assignment.  If you need a collection that manages indexes for you use a `IList`.  However if your algorithm provides a natural way to manage its own indexes a `IArray` might be a better option.
+Since arrays are not contiguous there is no concept of "insertion", only assignment.  If you need a collection that manages indexes for you use a `IList`.  However if your algorithm provides a natural way to manage its own indexes an `IArray` might be a better option.
 
 `IArray` offers methods to create `java.util.Stream` objects.
 
