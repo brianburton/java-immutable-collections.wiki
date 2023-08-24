@@ -6,7 +6,7 @@
 
 The version of the library described in this page has not yet been released.  Release of this new version as 4.0.0 is expected soon.
 
-The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).  The code for this version can be found in the [grand-refactoring](https://github.com/brianburton/java-immutable-collections/tree/2023/btb/grand-refactoring) branch on GitHub.
+The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
 
 ---
 
