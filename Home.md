@@ -52,8 +52,8 @@ Version 4.0.0 is compiled using Java 11 and compatible with Java 11+.
 ````
     <dependency>
         <groupId>org.javimmutable</groupId>
-        <artifactId>javimmutable-collections</artifactId>
-        <version>4.0.0</version>
+        <artifactId>collections</artifactId>
+        <version>4.0.0a</version>
     </dependency>
 ````
 
