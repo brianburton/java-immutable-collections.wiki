@@ -2,18 +2,6 @@
 
 ---
 
-## Note
-
-The version of the library described in this page is 4.0.0a. The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
-
-* Interface names have been changed.  `JImmutable` prefix has been changed to a simple `I`.  For example, `JImmutableList` is now `IList`.
-* The single `JImmutables` class containing static factory methods has been replaced by collection specific factory method classes. These classes are named as the plural form of their corresponding collection's interface name.
-* A new collection, `IDeque`, has been added.  This is similar to `IList` but offers substantially better performance for single value get, insert, assign, and delete methods.  It only allows insertion and deletion at the front and back of the collection.
-* New utility classes `Maybe`, `NotNull`, `Computation`, and `Result` have been added.
-
-
----
-
 ## Overview
 
 The Javimmutable Collections library provides a powerful selection of immutable/persistent collection classes designed with performance and ease of integration in mind.  These collections are intended to replace the `java.util` collection classes to provide the thread safety and other benefits of immutability.
@@ -60,6 +48,16 @@ Version 4.0.0 is compiled using Java 11 and compatible with Java 11+.
         <version>4.0.0a</version>
     </dependency>
 ````
+---
+
+## Differences from Older Versions
+
+The version of the library described in this page is 4.0.0a. The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
+
+* Interface names have been changed.  `JImmutable` prefix has been changed to a simple `I`.  For example, `JImmutableList` is now `IList`.
+* The single `JImmutables` class containing static factory methods has been replaced by collection specific factory method classes. These classes are named as the plural form of their corresponding collection's interface name.
+* A new collection, `IDeque`, has been added.  This is similar to `IList` but offers substantially better performance for single value get, insert, assign, and delete methods.  It only allows insertion and deletion at the front and back of the collection.
+* New utility classes `Maybe`, `NotNull`, `Computation`, and `Result` have been added.
 
 ## Other Resources
 
