@@ -58,6 +58,4 @@ assertEquals(ILists.of("baker", "charlie"),
 
 ## IDeque
 
-The `IDeque` interface is the base interface for `IList`.  It provides most of the same methods but only supports insertion and deletion at the ends of the deque and do not allow for insertion of whole lists or taking sublists.  
-
-In most cases an `IDeque` provides all the functionality that is needed for an application and, because they use 32-way trees rather than balanced binary trees in their implementation, `IDeque`s have better performance than `IList`s since.
+The `IDeque` interface is similar to `IList`.  It provides most of the same methods and offers better performance for single item gets, assigns, inserts, and deletes.  Insertion and deletion are allowed at the ends but not in the middle.  In most cases an `IDeque` provides all the functionality an application needs and, because it uses 32-way trees rather than balanced binary trees, offers better performance than `IList`.
