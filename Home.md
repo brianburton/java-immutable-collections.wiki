@@ -4,9 +4,13 @@
 
 ## Note
 
-The version of the library described in this page has not yet been released.  Release of this new version as 4.0.0 is expected soon.
+The version of the library described in this page is 4.0.0a. The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
 
-The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
+* Interface names have been changed.  `JImmutable` prefix has been changed to a simple `I`.  For example, `JImmutableList` is now `IList`.
+* The single `JImmutables` class containing static factory methods has been replaced by collection specific factory method classes. These classes are named as the plural form of their corresponding collection's interface name.
+* A new collection, `IDeque`, has been added.  This is similar to `IList` but offers substantially better performance for single value get, insert, assign, and delete methods.  It only allows insertion and deletion at the front and back of the collection.
+* New utility classes `Maybe`, `NotNull`, `Computation`, and `Result` have been added.
+
 
 ---
 
@@ -28,7 +32,7 @@ The library is designed to have no dependencies on other libraries but it should
 
 ## Wiki Pages
 
-[JImmutables Factory Methods](https://github.com/brianburton/java-immutable-collections/wiki/JImmutables-Factory-Methods)  
+[Factory Methods](https://github.com/brianburton/java-immutable-collections/wiki/Factory-Methods)  
 [Collections Overview](https://github.com/brianburton/java-immutable-collections/wiki/Collections-Overview)  
 [List Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/List-Tutorial)  
 [Map Tutorial](https://github.com/brianburton/java-immutable-collections/wiki/Map-Tutorial)  
