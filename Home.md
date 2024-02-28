@@ -33,7 +33,7 @@ The library is designed to have no dependencies on other libraries but it should
 
 All production releases undergo stress testing and pass all junit tests.  They are considered to be safe for production use by the author.  Of course you should evaluate the collections for yourself and perform your own tests before deploying them.
 
-All releases are uploaded to the [releases section](https://github.com/brianburton/java-immutable-collections/releases) on GitHub and are also available via Maven in [Maven Central](https://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.javimmutable%22%20AND%20a%3A%22collections%22).  You can add JImmutable Collections to your Maven project by adding a dependency like this to your pom.xml.  
+All releases are uploaded to the [releases section](https://github.com/brianburton/java-immutable-collections/releases) on GitHub and are also available via Maven in [Maven Central](https://central.sonatype.com/artifact/org.javimmutable/collections).  You can add JImmutable Collections to your Maven project by adding a dependency like this to your pom.xml.  
 
 The maven releases include source jars for easy reference in your IDE.
 
