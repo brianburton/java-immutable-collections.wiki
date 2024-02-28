@@ -39,7 +39,7 @@ The maven releases include source jars for easy reference in your IDE.
 
 Version 2.3.0 is compiled using Java 8 and compatible with Java 8+.
 
-Version 4.0.0 is compiled using Java 11 and compatible with Java 11+.
+Version 4.0.x is compiled using Java 11 and compatible with Java 11+.
 
 ````
     <dependency>
@@ -52,7 +52,7 @@ Version 4.0.0 is compiled using Java 11 and compatible with Java 11+.
 
 ## Differences from Older Versions
 
-The version of the library described in this page is 4.0.0a. The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
+The version of the library described in this page is 4.0.1. The new version includes numerous changes to interface and class names and, though the underlying implementation is the same, is not code compatible with older versions of the library.  For information about the older library see the [Old API Wiki](https://github.com/brianburton/java-immutable-collections/wiki/Old-Home).
 
 * Interface names have been changed.  `JImmutable` prefix has been changed to a simple `I`.  For example, `JImmutableList` is now `IList`.
 * The single `JImmutables` class containing static factory methods has been replaced by collection specific factory method classes. These classes are named as the plural form of their corresponding collection's interface name.
